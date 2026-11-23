@@ -25,10 +25,15 @@ function G.UpdateData()
     local t = MU_Guild
 
     t.name, _, _, t.realm = GetGuildInfo("player")
-    if t.realm then
-        t.realm = U.RemoveRealmSuffix(t.realm)
+
+    if ModUs.isForever then
+        t.realm = select(2, U.GetForeverRuleset())
     else
-        t.realm = U.GetNormalizedRealmName()
+        if t.realm then
+            t.realm = U.RemoveRealmSuffix(t.realm)
+        else
+            t.realm = U.GetNormalizedRealmName()
+        end
     end
 
     t.faction = GetGuildFactionGroup() and "Horde" or "Alliance"

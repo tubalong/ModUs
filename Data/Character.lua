@@ -494,7 +494,7 @@ function C.UpdateData()
 
     t.battleTagMd5 = U.GetBattleTag()
     t.fullName = U.UnitFullName("player")
-    t.realmID = GetRealmID()
+    t.realmID = ModUs.isForever and (U.GetForeverRuleset()) or GetRealmID()
     t.guid = UnitGUID("player")
     t.avgItemLevelEquipped = select(2, GetAverageItemLevel())
     t.faction = UnitFactionGroup("player")
@@ -521,10 +521,15 @@ function C.UpdateData()
     if IsInGuild() then
         t.guildName = GetGuildInfo("player")
         t.guildName, t.guildRankName, t.guildRankIndex, t.guildRealm = GetGuildInfo("player")
-        if t.guildRealm then
-            t.guildRealm = U.RemoveRealmSuffix(t.guildRealm)
+
+        if ModUs.isForever then
+            t.guildRealm = select(2, U.GetForeverRuleset())
         else
-            t.guildRealm = U.GetNormalizedRealmName()
+            if t.guildRealm then
+                t.guildRealm = U.RemoveRealmSuffix(t.guildRealm)
+            else
+                t.guildRealm = U.GetNormalizedRealmName()
+            end
         end
     end
 

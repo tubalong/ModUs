@@ -124,6 +124,24 @@ function U.GetNormalizedRealmName()
 end
 
 ---------------------------------------------------------------------
+-- ruleset
+---------------------------------------------------------------------
+function U.GetForeverRuleset()
+    local isPvP = C_GameRules.IsGameRuleActive(Enum.GameRule.PvPRuleset)
+    local isRP = C_GameRules.IsGameRuleActive(Enum.GameRule.RPRuleset)
+
+    if isPvP and isRP then
+        return 1000004, "角色扮演PvP"
+    elseif isRP then
+        return 1000003, "角色扮演"
+    elseif isPvP then
+        return 1000002, "PvP"
+    else
+        return 1000001, "普通"
+    end
+end
+
+---------------------------------------------------------------------
 -- battle tag
 ---------------------------------------------------------------------
 local md5 = LibStub("AF_MD5")

@@ -31,7 +31,7 @@ function P.SaveUnitData(unit)
 
     local realm
     if ModUs.isForever then
-        realm = U.GetNormalizedRealmName()
+        realm = select(2, U.GetForeverRuleset())
     else
         realm = select(2, UnitNameUnmodified(unit))
         realm = realm and U.RemoveRealmSuffix(realm) or U.GetNormalizedRealmName()
